@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 
 import image from "../assets/image.png";
@@ -31,6 +31,12 @@ import {
   FaReact,
   FaGitAlt,
   FaGithub,
+  FaServer,
+  FaMobileAlt,
+  FaCode,
+  FaDatabase,
+  FaMapMarkerAlt,
+  FaCalendarAlt,
 } from "react-icons/fa";
 
 import {
@@ -39,10 +45,18 @@ import {
   SiNodedotjs,
   SiExpress,
   SiMongodb,
+  SiTypescript,
 } from "react-icons/si";
 
 const Body = () => {
   const form = useRef();
+  const routeLocation = useLocation();
+
+  useEffect(() => {
+    if (routeLocation.hash === "#experience") {
+      document.getElementById("experience")?.scrollIntoView();
+    }
+  }, [routeLocation.hash, routeLocation.pathname]);
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -156,7 +170,10 @@ const Body = () => {
               building full-stack applications using MongoDB, Express.js,
               React.js, Node.js, JavaScript, REST APIs, JWT Authentication and
               Git. I enjoy solving real-world problems through clean and
-              scalable code.
+              scalable code. Currently working as a Full Stack Engineer at
+              TTFA Academy, I contribute to developing and integrating scalable
+              web applications, building backend workflows, and creating
+              responsive user interfaces.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
               <div className="flex items-center gap-5 p-6 bg-white dark:bg-slate-700 rounded-2xl shadow-sm border border-blue-100 dark:border-slate-600">
@@ -165,7 +182,9 @@ const Body = () => {
                   <p className="text-xs uppercase text-gray-500 font-black tracking-widest">
                     Experience
                   </p>
-                  <p className="font-bold text-lg dark:text-white">Fresher</p>
+                  <p className="font-bold text-lg dark:text-white">
+                    Full Stack Engineer
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-5 p-6 bg-white dark:bg-slate-700 rounded-2xl shadow-sm border border-blue-100 dark:border-slate-600">
@@ -179,6 +198,140 @@ const Body = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE SECTION */}
+      <section
+        id="experience"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-blue-50 dark:bg-slate-950 px-6 py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-blue-100/80 to-transparent dark:from-blue-950/50"
+        />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="mb-10">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-blue-600 dark:text-blue-400">
+              Career
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-blue-950 dark:text-white sm:text-4xl">
+              Professional Experience
+            </h1>
+          </div>
+
+          <article className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-xl shadow-blue-950/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-950/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 dark:hover:shadow-black/30">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-400 to-blue-700"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl transition-opacity duration-300 group-hover:opacity-80"
+            />
+
+            <div className="relative grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              <header className="border-b border-blue-100 p-6 sm:p-8 md:border-b-0 md:border-r dark:border-slate-800 lg:p-10">
+                <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:border-emerald-900/70 dark:bg-emerald-950/50 dark:text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Currently Working
+                </div>
+
+                <div className="relative border-l-2 border-blue-200 pl-5 dark:border-blue-900">
+                  <span className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-white bg-blue-600 ring-4 ring-blue-100 dark:border-slate-900 dark:ring-blue-950" />
+                  <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-blue-700 dark:text-blue-300">
+                    TTFA Academy
+                  </p>
+                  <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+                    Full Stack
+                    <span className="block text-blue-600 dark:text-blue-400">
+                      Engineer
+                    </span>
+                  </h2>
+                </div>
+
+                <dl className="mt-8 space-y-4 text-sm text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center gap-3">
+                    <FaCalendarAlt
+                      aria-hidden="true"
+                      className="shrink-0 text-blue-600 dark:text-blue-400"
+                    />
+                    <dt className="sr-only">Duration</dt>
+                    <dd className="font-medium">July 2026 – Present</dd>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <FaMapMarkerAlt
+                      aria-hidden="true"
+                      className="shrink-0 text-blue-600 dark:text-blue-400"
+                    />
+                    <dt className="sr-only">Location</dt>
+                    <dd className="font-medium">Noida, India</dd>
+                  </div>
+                </dl>
+              </header>
+
+              <div className="p-6 sm:p-8 lg:p-10">
+                <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+                  Responsibilities
+                </h3>
+                <ul className="space-y-5">
+                  {[
+                    {
+                      Icon: FaCode,
+                      text: "Worked across multiple modules of the application, developing and maintaining responsive frontend interfaces and integrating them with backend services using React.js, Node.js, Express.js, and REST APIs.",
+                    },
+                    {
+                      Icon: FaServer,
+                      text: "Contributed to backend architecture, developed and maintained multiple backend functionalities, implemented server-side business logic, and handled API development, authentication, and integrations.",
+                    },
+                    {
+                      Icon: FaDatabase,
+                      text: "Worked with MongoDB and Mongoose for database design, schema management, data handling, and backend operations. Developed and integrated REST APIs to ensure smooth communication between frontend and backend systems.",
+                    },
+                    {
+                      Icon: FaMobileAlt,
+                      text: "Developed responsive and reusable UI components, implemented Figma-based designs using React.js and Tailwind CSS, and worked on multiple application modules, debugging, performance improvements, and deployment-related fixes.",
+                    },
+                  ].map(({ Icon, text }) => (
+                    <li key={text} className="flex gap-4">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-300">
+                        <Icon aria-hidden="true" />
+                      </span>
+                      <p className="text-sm leading-6 text-slate-700 dark:text-slate-300 sm:text-base">
+                        {text}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
+                  <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+                    Technologies
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      "React.js",
+                      "JavaScript",
+                      "Node.js",
+                      "Express.js",
+                      "REST APIs",
+                      "MongoDB",
+                      "Mongoose",
+                      "Tailwind CSS",
+                      "Git & GitHub",
+                    ].map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 transition-colors duration-200 hover:border-blue-300 hover:bg-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-200 dark:hover:border-blue-700 dark:hover:bg-slate-700"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -201,6 +354,10 @@ const Body = () => {
             {
               icon: <FaJs className="text-yellow-500 text-4xl" />,
               name: "JavaScript",
+            },
+            {
+              icon: <SiTypescript className="text-blue-600 text-4xl" />,
+              name: "TypeScript",
             },
             {
               icon: <FaReact className="text-cyan-500 text-4xl" />,

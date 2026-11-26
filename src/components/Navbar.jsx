@@ -11,6 +11,10 @@ const Navbar = ({ theme, toggleTheme }) => {
     location.pathname === path 
       ? "text-blue-600 dark:text-blue-400 font-bold border-b-2 border-blue-600 md:border-none" 
       : "text-gray-700 dark:text-gray-200 hover:text-blue-500 transition";
+  const experienceLinkClass =
+    location.pathname === "/" && location.hash === "#experience"
+      ? "text-blue-600 dark:text-blue-400 font-bold border-b-2 border-blue-600 md:border-none"
+      : "text-gray-700 dark:text-gray-200 hover:text-blue-500 transition";
 
   return (
     <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
@@ -25,6 +29,7 @@ const Navbar = ({ theme, toggleTheme }) => {
         <ul className="hidden md:flex items-center gap-8 font-medium">
           <li><Link to="/" className={linkClass("/")}>Home</Link></li>
           <li><Link to="/about" className={linkClass("/about")}>About</Link></li>
+          <li><Link to="/#experience" className={experienceLinkClass}>Experience</Link></li>
           <li><Link to="/skills" className={linkClass("/skills")}>Skills</Link></li>
           <li><Link to="/project" className={linkClass("/project")}>Projects</Link></li>
           <li><Link to="/contact" className={linkClass("/contact")}>Contact</Link></li>
@@ -65,6 +70,7 @@ const Navbar = ({ theme, toggleTheme }) => {
         <ul className="flex flex-col p-6 space-y-4 font-semibold text-lg border-t border-gray-100 dark:border-slate-700">
           <li><Link to="/" onClick={toggleMenu} className={linkClass("/")}>Home</Link></li>
           <li><Link to="/about" onClick={toggleMenu} className={linkClass("/about")}>About</Link></li>
+          <li><Link to="/#experience" onClick={toggleMenu} className={experienceLinkClass}>Experience</Link></li>
           <li><Link to="/skills" onClick={toggleMenu} className={linkClass("/skills")}>Skills</Link></li>
           <li><Link to="/project" onClick={toggleMenu} className={linkClass("/project")}>Projects</Link></li>
           <li><Link to="/contact" onClick={toggleMenu} className={linkClass("/contact")}>Contact</Link></li>

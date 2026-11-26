@@ -5,6 +5,30 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portfolio</title>
+    <style>
+      html {
+        background-color: #dbeafe;
+        color-scheme: light;
+      }
+
+      html.dark {
+        background-color: #0f172a;
+        color-scheme: dark;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: #dbeafe;
+      }
+
+      html.dark body {
+        background-color: #0f172a;
+      }
+    </style>
+    <script>
+      const savedTheme = localStorage.getItem("theme");
+      document.documentElement.classList.toggle("dark", savedTheme !== "light");
+    </script>
   </head>
   <body>
     <div id="root"></div>

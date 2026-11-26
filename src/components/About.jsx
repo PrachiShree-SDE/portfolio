@@ -56,7 +56,10 @@ const About = () => {
               modern, scalable, and user-friendly web applications.
               My expertise includes React.js, Redux Toolkit, Node.js,
               Express.js, MongoDB, REST APIs, JWT Authentication,
-              JavaScript, Tailwind CSS, Git, and GitHub.
+              JavaScript, Tailwind CSS, Git, and GitHub. Currently working as a
+              Full Stack Engineer at TTFA Academy, I contribute to developing
+              and integrating scalable web applications, building backend
+              workflows, and creating responsive user interfaces.
             </p>
 
             <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">

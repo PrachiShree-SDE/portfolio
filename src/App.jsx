@@ -11,28 +11,24 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 
 function App() {
-  // 1. THEME STATE: Initialize from LocalStorage or default to 'light'
-  const [theme, setTheme] = useState(
-    localStorage.getItem("theme") || "light"
-  );
+  // Initialize from the saved preference or default to dark.
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "light" ? "light" : "dark";
+  });
 
-  // 2. APPLY THEME: Update the <html> class whenever the theme state changes
+  // Update the <html> class whenever the theme state changes.
   useEffect(() => {
     const root = window.document.documentElement;
 
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-
-    // Save choice so it persists on page refresh
-    localStorage.setItem("theme", theme);
+    root.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  // 3. TOGGLE FUNCTION: Passed to Navbar to handle the click
+  // Persist changes made through the theme toggle.
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    const nextTheme = theme === "light" ? "dark" : "light";
+    localStorage.setItem("theme", nextTheme);
+    setTheme(nextTheme);
   };
 
   return (
